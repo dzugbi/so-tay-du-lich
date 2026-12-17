@@ -1,6 +1,6 @@
-// Giup app chay khi mat mang. Moi lan sua app thi tang so phien ban.
-const CACHE = 'den-long-8';
-const FILES = ['./', 'index.html', 'data.js', 'manifest.json', 'fonts.css', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'anh/banner-chuan-bi.jpg', 'anh/banner-giao-tiep.jpg', 'anh/icon-an.jpg', 'anh/icon-ks.jpg', 'anh/icon-lac.jpg', 'anh/icon-noi.jpg', 'anh/icon-pack.jpg', 'anh/icon-pin.jpg', 'anh/icon-sos.jpg', 'anh/icon-todo.jpg', 'anh/icon-vi.jpg'];
+﻿// Giup app chay khi mat mang. Moi lan sua app thi tang so phien ban.
+const CACHE = 'den-long-13';
+const FILES = ['./', 'index.html', 'data.js', 'manifest.json', 'fonts.css', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'anh/banner-anh-mau.jpg', 'anh/banner-chuan-bi.jpg', 'anh/banner-giao-tiep.jpg', 'anh/banner-hang-chau.jpg', 'anh/banner-lich-trinh.jpg', 'anh/banner-thuong-hai.jpg', 'anh/icon-an.jpg', 'anh/icon-ks.jpg', 'anh/icon-lac.jpg', 'anh/icon-noi.jpg', 'anh/icon-pack.jpg', 'anh/icon-pin.jpg', 'anh/icon-sos.jpg', 'anh/icon-todo.jpg', 'anh/icon-vi.jpg'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())
