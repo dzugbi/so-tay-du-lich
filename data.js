@@ -1,15 +1,17 @@
 // Du lieu mau cua chuyen di. File nay CONG KHAI khi dua len mang:
 // KHONG ghi so ho chieu, ma dat cho, so the, so dien thoai rieng vao day.
 const SEED = {
-  version: 3,
+  version: 5,
   trip: { name: 'Thượng Hải, Hàng Châu', start: '2027-02-16', end: '2027-02-21' },
   rate: 3791, // Vietcombank ban ra 11/12/2026: 3.791,30 d (bai DNSE). Tu sua trong app.
   rateNote: 'Vietcombank bán ra ngày 11/12/2026, theo DNSE',
 
+  names: { '2027-02-16': 'Đến Thượng Hải', '2027-02-17': 'Dự Viên, đèn lồng', '2027-02-18': 'Khu Phố Đông', '2027-02-19': 'Sang Hàng Châu', '2027-02-20': 'Chùa Linh Ẩn, Rằm', '2027-02-21': 'Chơi nốt rồi bay về' },
+
   // type: di chuyen | choi | an | nghi. walk: 1 it, 2 vua, 3 nhieu (uoc luong)
   plan: [
     { id: 'p1', date: '2027-02-16', time: '12:25', type: 'di', title: 'Bay Hà Nội đến Thượng Hải, Air China CA704', note: 'Bay 12:25 từ Nội Bài, nhà ga T2. Đến Phố Đông, nhà ga T2 lúc 16:30 giờ Trung Quốc. Nên có mặt ở Nội Bài trước 9:30.', placeId: '', walk: 1, rest: true },
-    { id: 'p2', date: '2027-02-16', time: '18:30', type: 'nghi', title: 'Nhận phòng khách sạn', note: 'Tên khách sạn: [cần bổ sung]. Điền vào thẻ đi lạc ngay khi có.', placeId: '', walk: 1, rest: true },
+    { id: 'p2', date: '2027-02-16', time: '18:30', type: 'nghi', title: 'Nhận phòng khách sạn', note: 'Tên khách sạn: [cần bổ sung]. Có rồi thì điền vào nút Về khách sạn ở trang Hôm nay.', placeId: '', walk: 1, rest: true },
     { id: 'p3', date: '2027-02-16', time: '20:00', type: 'choi', title: 'Dạo Bến Thượng Hải buổi tối', note: 'Mở cả ngày, không mất vé. Đến muộn thì dời sang hôm sau.', placeId: 'bund', walk: 2, rest: false },
 
     { id: 'p4', date: '2027-02-17', time: '09:00', type: 'choi', title: 'Dự Viên', note: 'Mang hộ chiếu khi mua vé.', placeId: 'yuyuan', walk: 2, rest: true },
@@ -76,7 +78,13 @@ const SEED = {
 
   poses: [],
   expenses: [],
-  lost: { hotelZh: '', addrZh: '', hotelPhone: '', leaderPhone: '' }
+  lost: { hotelZh: '', addrZh: '', hotelPhone: '', leaderPhone: '' },
+  // Khach san: nguoi dung tu dien trong app (tab Hom nay, nut Ve khach san)
+  hotels: [
+    { id: 'h1', city: 'Thượng Hải', name: '', zh: '', addrZh: '', phone: '', note: '' },
+    { id: 'h2', city: 'Hàng Châu', name: '', zh: '', addrZh: '', phone: '', note: '' }
+  ],
+  diet: [] // cac dong da chon trong The an uong
 };
 
 // [tieng Viet, chu Trung, phien am]
@@ -148,3 +156,34 @@ const EMERGENCY = [
   { name: 'Tổng đài bảo hộ công dân Việt Nam', num: '+84 981 84 84 84', tel: '+84981848484', note: 'Số lấy từ báo, chưa đối chiếu được trên trang Bộ Ngoại giao. Gọi thử trước khi đi.' }
 ];
 const EMERGENCY_SRC = 'Nguồn: english.shanghai.gov.cn (số 110, 119, 120 và danh sách lãnh sự cập nhật 23/06/2026), tra ngày 17/12/2026.';
+
+// Bua an bo sung (ban 4). Quan chua chon thi ghi [can bo sung]
+const MEALS = [
+  {"id":"m0","date":"2027-02-16","time":"19:00","type":"an","title":"Ăn tối gần khách sạn","note":"Ăn nhẹ, gần chỗ ở cho đỡ mệt.","placeId":"","walk":1,"rest":true},
+  {"id":"m1","date":"2027-02-17","time":"17:00","type":"an","title":"Ăn tối sớm trước khi xem đèn","note":"Ăn trước 18:00 cho đỡ đông.","placeId":"","walk":1,"rest":true},
+  {"id":"m2","date":"2027-02-18","time":"12:00","type":"an","title":"Ăn trưa khu Lục Gia Chủy","note":"Quán: [cần bổ sung]","placeId":"","walk":1,"rest":true},
+  {"id":"m3","date":"2027-02-18","time":"18:00","type":"an","title":"Ăn tối, về nghỉ sớm","note":"Soạn đồ để sáng mai đi tàu.","placeId":"","walk":1,"rest":true},
+  {"id":"m4","date":"2027-02-19","time":"12:00","type":"an","title":"Ăn trưa, gửi đồ ở khách sạn","note":"Khách sạn Hàng Châu: [cần bổ sung]","placeId":"","walk":1,"rest":true},
+  {"id":"m5","date":"2027-02-20","time":"12:00","type":"an","title":"Ăn trưa gần chùa Linh Ẩn","note":"Quán: [cần bổ sung]","placeId":"","walk":1,"rest":true},
+  {"id":"m6","date":"2027-02-21","time":"12:00","type":"an","title":"Ăn trưa","note":"Quán: [cần bổ sung]","placeId":"","walk":1,"rest":true},
+  {"id":"m7","date":"2027-02-21","time":"17:30","type":"an","title":"Ăn tối trước khi ra sân bay","note":"Ăn no vì máy bay cất cánh 23:05.","placeId":"","walk":1,"rest":true}
+];
+SEED.plan.push(...MEALS);
+
+// The an uong: [ma, tieng Viet, chu Trung, phien am]. Cau thong dung, nen nho nguoi biet tieng Trung xem lai truoc chuyen di
+const DIET = [
+  ['cay', 'Tôi không ăn cay', '我不吃辣', 'Wǒ bù chī là'],
+  ['itcay', 'Chỉ cay một chút thôi', '少放一点辣', 'Shǎo fàng yìdiǎn là'],
+  ['tre', 'Có trẻ nhỏ, xin đừng cho ớt', '有小孩，请不要放辣椒', 'Yǒu xiǎohái, qǐng bú yào fàng làjiāo'],
+  ['mem', 'Có người già, xin nấu mềm một chút', '有老人，请做得软一点', 'Yǒu lǎorén, qǐng zuò de ruǎn yìdiǎn'],
+  ['dau', 'Ít dầu, ít muối', '少油少盐', 'Shǎo yóu shǎo yán'],
+  ['mi', 'Xin đừng cho bột ngọt', '请不要放味精', 'Qǐng bú yào fàng wèijīng'],
+  ['mui', 'Xin đừng cho rau mùi', '不要放香菜', 'Bú yào fàng xiāngcài'],
+  ['chay', 'Tôi ăn chay, không ăn thịt cá', '我吃素，不吃肉和鱼', 'Wǒ chī sù, bù chī ròu hé yú'],
+  ['heo', 'Tôi không ăn thịt lợn', '我不吃猪肉', 'Wǒ bù chī zhūròu'],
+  ['bo', 'Tôi không ăn thịt bò', '我不吃牛肉', 'Wǒ bù chī niúròu'],
+  ['haisan', 'Tôi dị ứng hải sản', '我对海鲜过敏', 'Wǒ duì hǎixiān guòmǐn'],
+  ['lac', 'Tôi dị ứng đậu phộng', '我对花生过敏', 'Wǒ duì huāshēng guòmǐn'],
+  ['da', 'Xin đừng cho đá', '不要加冰', 'Bú yào jiā bīng'],
+  ['nong', 'Cho tôi xin nước nóng', '请给我热水', 'Qǐng gěi wǒ rèshuǐ']
+];
